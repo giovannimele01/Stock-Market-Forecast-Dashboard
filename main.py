@@ -26,13 +26,9 @@ FEATURE_COLS = [
 
 app = FastAPI()
 
-# FRONTEND_URL can be set as an environment variable on the server (e.g. Render).
-# Falls back to localhost for local development.
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_URL, "http://localhost:5173"],
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
