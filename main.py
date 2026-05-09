@@ -6,6 +6,7 @@ Created on Sat Apr 25 12:27:27 2026
 """
 
 import os
+from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import date
@@ -15,6 +16,9 @@ from pydantic import BaseModel
 from typing import List, Literal
 from sklearn.metrics import confusion_matrix, f1_score
 
+# Absolute path to the directory where this file lives — works on any OS
+BASE_DIR = Path(__file__).parent
+
 FEATURE_COLS = [
     "LagReturn_1", "LagReturn_2", "LagReturn_3", "LagReturn_4", "LagReturn_5",
     "VolumeMA", "RSI", "MAC",
@@ -22,14 +26,16 @@ FEATURE_COLS = [
 
 app = FastAPI()
 
+# FRONTEND_URL can be set as an environment variable on the server (e.g. Render).
+# Falls back to localhost for local development.
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[FRONTEND_URL, "http://localhost:5173"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-os.chdir(r"C:\Users\giovi\OneDrive\Documenti\ProgettoStocks")
 
 
 class StockPoint(BaseModel):
@@ -66,11 +72,11 @@ async def root():
 @app.get("/forecast", response_model=PredictionPoint)
 def forecast(market_name: str = Query(max_length=5, pattern=r"^[A-Z]+$"), date_pred: date = Query(...)):
     try:
-        model = joblib.load(f"{market_name}_xgb.pkl")
+        model = joblib.load(BASE_DIR / f"{market_name}_xgb.pkl")
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Model not found")
 
-    df_for_pred = pd.read_csv(f"{market_name}_DB_FINAL.csv")
+    df_for_pred = pd.read_csv(BASE_DIR / f"{market_name}_DB_FINAL.csv")
     df_for_pred["Date"] = pd.to_datetime(df_for_pred["Date"]).dt.normalize()
 
     data_line = df_for_pred[df_for_pred["Date"] == pd.Timestamp(date_pred)]
@@ -102,11 +108,11 @@ def forecast_period(market_name: str = Query(max_length=5, pattern=r"^[A-Z]+$"),
         raise HTTPException(status_code=400, detail="end_date must be >= start_date")
 
     try:
-        model = joblib.load(f"{market_name}_xgb.pkl")
+        model = joblib.load(BASE_DIR / f"{market_name}_xgb.pkl")
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Model not found")
 
-    df = pd.read_csv(f"{market_name}_DB_FINAL.csv")
+    df = pd.read_csv(BASE_DIR / f"{market_name}_DB_FINAL.csv")
     df["Date"] = pd.to_datetime(df["Date"]).dt.normalize()
 
     mask = (df["Date"] >= pd.Timestamp(start_date)) & (df["Date"] <= pd.Timestamp(end_date))
@@ -134,7 +140,7 @@ def forecast_period(market_name: str = Query(max_length=5, pattern=r"^[A-Z]+$"),
 def influential_features(market_name: str = Query(max_length=5, pattern=r"^[A-Z]+$")):
     """For a given pre-trained model, returns the 3 most important features."""
     try:
-        model = joblib.load(f"{market_name}_xgb.pkl")
+        model = joblib.load(BASE_DIR / f"{market_name}_xgb.pkl")
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Model not found")
 
@@ -148,7 +154,7 @@ def influential_features(market_name: str = Query(max_length=5, pattern=r"^[A-Z]
 def stock_history(market_name: str = Query(max_length=5, pattern=r"^[A-Z]+$")):
     """Returns the full OHLC price history for a given company."""
     try:
-        df = pd.read_csv(f"{market_name}_DB_FINAL.csv")
+        df = pd.read_csv(BASE_DIR / f"{market_name}_DB_FINAL.csv")
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="Data not found for this market")
 

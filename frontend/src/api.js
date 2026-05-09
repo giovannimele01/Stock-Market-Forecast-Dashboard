@@ -1,7 +1,8 @@
 // Centralized API calls to the FastAPI backend
 import axios from 'axios';
 
-const BASE_URL = 'http://localhost:8000';
+// In development this reads from frontend/.env, in production from frontend/.env.production
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 export const fetchStockHistory = (marketName) =>
   axios.get(`${BASE_URL}/stock_history`, { params: { market_name: marketName } });

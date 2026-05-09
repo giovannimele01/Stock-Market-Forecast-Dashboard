@@ -6,9 +6,6 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Trained model files (large binary files)
-*.pkl
-
 # VS Code personal settings
 .vscode/
 
