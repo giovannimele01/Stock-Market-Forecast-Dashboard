@@ -1,0 +1,20 @@
+# Claude Code instructions (local only)
+CLAUDE.md
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Trained model files (large binary files)
+*.pkl
+
+# VS Code personal settings
+.vscode/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db

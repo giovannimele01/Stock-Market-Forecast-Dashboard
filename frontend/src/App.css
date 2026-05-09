@@ -1,0 +1,353 @@
+/* ── Global layout ─────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.section {
+  width: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #161b22 0%, #1c2128 100%);
+  border-bottom: 1px solid #30363d;
+  padding: 28px 40px;
+  margin-bottom: 8px;
+}
+
+.header-title {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #00d4a7;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #8b949e;
+  letter-spacing: 0.3px;
+}
+
+/* ── Controls panel ─────────────────────────────────────── */
+.controls-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.control-select,
+.control-input {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  color: #e6edf3;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  min-width: 140px;
+}
+
+.control-select:focus,
+.control-input:focus {
+  border-color: #00d4a7;
+}
+
+/* Style the native date picker calendar icon */
+.control-input::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.5);
+  cursor: pointer;
+}
+
+.run-button {
+  background: #00d4a7;
+  color: #0d1117;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 22px;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
+.run-button:hover:not(:disabled) {
+  background: #00bfa5;
+}
+
+.run-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Chart card ─────────────────────────────────────────── */
+.chart-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #c9d1d9;
+}
+
+.chart-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.toggle-btn {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 5px;
+  color: #8b949e;
+  font-size: 0.8rem;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn:hover {
+  color: #e6edf3;
+  border-color: #58a6ff;
+}
+
+.toggle-btn.active {
+  background: #00d4a7;
+  border-color: #00d4a7;
+  color: #0d1117;
+  font-weight: 600;
+}
+
+/* ── Results card ───────────────────────────────────────── */
+.results-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.empty-card,
+.error-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+}
+
+.empty-text {
+  color: #8b949e;
+  font-size: 0.9rem;
+}
+
+.error-text {
+  color: #ff7b72;
+  font-size: 0.9rem;
+}
+
+/* ── Single prediction result ───────────────────────────── */
+.result-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.result-item {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 130px;
+}
+
+.result-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.result-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #e6edf3;
+}
+
+.direction.up   { color: #00c853; }
+.direction.down { color: #ff1744; }
+.correct        { color: #00c853; }
+.wrong          { color: #ff1744; }
+
+/* ── Period result ──────────────────────────────────────── */
+.period-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+.metric-card {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #00d4a7;
+}
+
+/* Confusion matrix */
+.cm-wrapper {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.cm-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 12px;
+}
+
+.cm-table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.cm-table th {
+  color: #8b949e;
+  font-weight: 600;
+  padding: 6px 14px;
+  text-align: center;
+  font-size: 0.78rem;
+}
+
+.cm-row-label {
+  color: #8b949e;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding-right: 14px;
+  white-space: nowrap;
+}
+
+.cm-cell {
+  text-align: center;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.cm-cell.correct { color: #00c853; }
+.cm-cell.wrong   { color: #ff7b72; }
+
+/* ── Top features ───────────────────────────────────────── */
+.features-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #21262d;
+}
+
+.subsection-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8b949e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 10px;
+}
+
+.features-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feature-badge {
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 20px;
+  color: #00d4a7;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 14px;
+}
+
+/* ── Status ─────────────────────────────────────────────── */
+.status-text {
+  color: #8b949e;
+  font-size: 0.9rem;
+  padding: 16px 0;
+}

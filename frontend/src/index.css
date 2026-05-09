@@ -1,0 +1,19 @@
+/* Minimal global reset — all design tokens live in App.css */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0d1117;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  width: 100%;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
